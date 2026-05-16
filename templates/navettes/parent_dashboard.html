@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Espace Parent{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Espace Parent — Positions des enfants</h2>
+  {% if children_info %}
+    <div class="list-group">
+      {% for item in children_info %}
+        <div class="list-group-item">
+          <h5>{{ item.child.get_full_name|default:item.child.username }}</h5>
+          {% if item.navette %}
+            <p>Navette: {{ item.navette.immatriculation }} — {{ item.navette.modele }}</p>
+            <p>Position: {{ item.navette.latitude }}, {{ item.navette.longitude }}</p>
+            <a href="{% url 'detail_navette' item.navette.id %}" class="btn btn-sm btn-outline-primary">Voir la navette</a>
+          {% else %}
+            <p class="text-muted">Aucune navette assignée actuellement.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Aucun enfant lié à ce compte parent.</p>
+  {% endif %}
+</div>
+{% endblock %}
